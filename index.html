@@ -91,8 +91,9 @@ audio{width:100%;margin:2px 0 4px}
 <h2>What's next</h2>
 <table>
 <tr><th>Due (CST)</th><th>Item</th><th>Where</th></tr>
-<tr><td>Sun 12/27</td><td>★ First 12-h ambulance shift — bring A forms; FTO signs; log EMCE</td><td>Acadian main station</td></tr>
-<tr><td>Late Dec / early Jan</td><td>EMT II Prerequisites: Accept the Syllabus, Pocket Prep, Policy manual → unlocks Tool Box + Module 6</td><td>Canvas EMT II</td></tr>
+<tr><td>Wed 12/23</td><td>EMT II Prerequisites: Accept Syllabus, Policy manual, Respondus Test Quiz (Pocket Prep form done 12/22)</td><td>Canvas EMT II</td></tr>
+<tr><td>~Thu 12/24</td><td>Pocket Prep email → create account (own password, no magic link)</td><td>Email</td></tr>
+<tr><td>Sun 12/27</td><td>★ Clinical shift 1 — A-Form, EMCE clock in/out, preceptor eval before shift ends</td><td>Acadian main station</td></tr>
 <tr><td>Wed 1/6 11:59 PM</td><td>Ch 15–20 Chapter Tests (+ readings, CBTs)</td><td>MyLab BRADY</td></tr>
 <tr><td>Fri 1/8 11:59 PM</td><td>Module 6 Exam (Ch 15–20) — LockDown + webcam, start by 8 PM</td><td>Canvas</td></tr>
 <tr><td>Mon 1/11 8:00 AM</td><td>EMT II class starts</td><td>Station</td></tr>
@@ -100,6 +101,8 @@ audio{width:100%;margin:2px 0 4px}
 <tr><td>Wed 1/20 · Fri 1/22</td><td>Ch 27–31 tests · Module 8 Exam</td><td>MyLab · Canvas</td></tr>
 <tr><td>Wed 1/27 · Fri 1/29</td><td>Ch 32–36 tests · Module 9 Exam</td><td>MyLab · Canvas</td></tr>
 <tr><td>Wed 2/3 · Fri 2/5</td><td>Ch 40–44 tests · Module 10 Exam</td><td>MyLab · Canvas</td></tr>
+<tr><td>By Mon 2/8</td><td>Pocket Prep 1,000 Qs at ≥ 75% (5%)</td><td>Pocket Prep</td></tr>
+<tr><td>Before final</td><td>3 clinical shifts (2 field + 1 ER), 10+ contacts</td><td>EMCE</td></tr>
 <tr><td>Tue 2/9 11:59 PM</td><td>FINAL EXAM (120) — after Survey + Next Steps</td><td>Canvas</td></tr>
 </table>
 <p class="sub">EMT I done — course total 80.43% (Modules 1–5). Done: Ch 07 test 28/30 · Ch 08 test · Module 1 Exam 60.5/75. Module exams are scenario questions — study each chapter's "How the exam asks it".</p>
@@ -113,7 +116,7 @@ audio{width:100%;margin:2px 0 4px}
 
 <section id="cards" class="hide">
 <div class="row" style="margin-bottom:10px">
-<select id="cardSet"><option value="all">All cards</option><option value="rd">★ Ride-along prep — 12/27 (18)</option><option value="c5">★ Class 12/9 — BLS Meds + Review (37)</option><option value="c4">★ Class 12/7 — Cardiac + Meds (21)</option><option value="r3">★ Module 3 Review (36)</option><option value="ch1">Ch 1 — EMS Systems</option><option value="ch2">Ch 2 — Workforce Safety & Wellness</option><option value="ch3">Ch 3 — Medical, Legal & Ethical</option><option value="ch4">Ch 4 — Documentation</option><option value="ch5">Ch 5 — Communication</option><option value="ch6">Ch 6 — Lifting & Moving</option><option value="ch7">Ch 7 — A&P + Terminology</option><option value="ch8">Ch 8 — Pathophysiology</option><option value="c2">Class 11/18 only</option><option value="e2">Module 2 eText review (Ch 1–6) — 11/20</option><option value="m2">Module 2 (Ch 1–6)</option><option value="c1">Class 11/16 only</option><option value="star">★ Must-memorize</option><option value="8">Ch 8 only</option><option value="7">Ch 7 only</option><option value="todo">Not yet known</option></select>
+<select id="cardSet"><option value="all">All cards</option><option value="rd">★ Ride-along + EMT II rules (24)</option><option value="c5">★ Class 12/9 — BLS Meds + Review (37)</option><option value="c4">★ Class 12/7 — Cardiac + Meds (21)</option><option value="r3">★ Module 3 Review (36)</option><option value="ch1">Ch 1 — EMS Systems</option><option value="ch2">Ch 2 — Workforce Safety & Wellness</option><option value="ch3">Ch 3 — Medical, Legal & Ethical</option><option value="ch4">Ch 4 — Documentation</option><option value="ch5">Ch 5 — Communication</option><option value="ch6">Ch 6 — Lifting & Moving</option><option value="ch7">Ch 7 — A&P + Terminology</option><option value="ch8">Ch 8 — Pathophysiology</option><option value="c2">Class 11/18 only</option><option value="e2">Module 2 eText review (Ch 1–6) — 11/20</option><option value="m2">Module 2 (Ch 1–6)</option><option value="c1">Class 11/16 only</option><option value="star">★ Must-memorize</option><option value="8">Ch 8 only</option><option value="7">Ch 7 only</option><option value="todo">Not yet known</option></select>
 <span class="pill" id="cardPos"></span>
 </div>
 <div class="card flash" id="flash"><div class="q" id="fq"></div><div class="a hide" id="fa"></div><div class="hint" id="fh">Tap to flip</div></div>
@@ -226,10 +229,16 @@ audio{width:100%;margin:2px 0 4px}
 <script>
 // item format: CARDS [set, question, answer, chapter]; Q [set, question, options, answer, why, chapter]; chapter 0 = course logistics
 const CARDS=[
+["rd", "★ Clinical shifts required (syllabus)", "2 × 12-h field (ambulance) shifts + 1 × 12-h ER shift (or a 3rd field shift if no ER) · 10+ patient contacts total · all done between clinical orientation and the final exam.", 0],
+["rd", "★ Clinical penalties (syllabus)", "Late arrival, no-call/no-show, or rescheduling an assigned shift = −20 affective points (unless documented illness/family emergency). Late = may be sent home. Affective below 70 = FAIL the course.", 0],
+["rd", "★ EMT II grade weights (syllabus)", "Module exams 50% · Chapter tests 25% · Final 20% · Pocket Prep 5%. Pass = 75% overall + affective ≥ 70 + 3 field internships + skills portfolio + attendance.", 0],
+["rd", "★ Pocket Prep rule", "1,000 questions before the final. All 1,000 at ≥ 75% = full 5%. Fewer than 1,000 at ≥ 75% = partial. Below 75% = ZERO. 정답률 75% 밑으로 떨어지면 0점.", 0],
+["rd", "Exams (syllabus)", "48-hour window, ONE attempt, LockDown + webcam, phone/watch out of reach, no talking, start early. Late = 0 unless documented and approved by the Regional Coordinator.", 0],
+["rd", "Lab attendance (syllabus)", "40 lab hours. More than 8 hours absent = fail. Each tardy = −10 affective and counts toward absence (rounded up to 0.5 h).", 0],
 ["rd", "★ A forms — the rule", "Graduation requirement. Bring them to EVERY clinical. FTO signs and fills them out COMPLETELY, then you upload them to Cornerstone (clinical experience, transcript). State audits them; a forged form = dismissal. A폼은 졸업 요건 — 근무 중에 FTO 서명까지 받아 오기.", 0],
 ["rd", "★ Where to get A forms", "Print from Canvas (EMT II → Tool Box → EMT Field Clinical Paperwork) or pick up blank copies at the station. Tool Box opens only after the EMT II Prerequisites (syllabus, Pocket Prep, policy manual).", 0],
 ["rd", "★ Get the FTO signature on the truck", "Ask before the shift ends. Otherwise you have to track your FTO down on your own time. 근무 끝나기 전에 서명 받기.", 0],
-["rd", "★ EMCE — patient contacts", "10 patient contacts across 3 × 12-hour ambulance shifts, logged in EMCE. Log each one right after the call while details are fresh.", 0],
+["rd", "★ EMCE — every shift", "Syllabus: clock IN and OUT in EMCE · document every patient contact · preceptor completes the EMCE evaluation BEFORE the shift ends (no evaluation = shift forfeited, must reschedule). Total 10+ patient contacts across all clinical shifts.", 0],
 ["rd", "Before the first ride", "Clinical Orientation Paperwork + EMT Orientation Paperwork done · BLS card in Cornerstone (Mark Complete) · EMCE login works on your phone.", 0],
 ["rd", "★ What to bring", "Uniform + boots, ID, stethoscope, BP cuff, watch with seconds, pen + small notepad, A forms, phone charged (EMCE), water/food for 12 h.", 0],
 ["rd", "★ Scene first", "Every call: BSI/standard precautions → scene safe? → number of patients → MOI/NOI → more resources? Unsafe → leave and stage.", 12],
@@ -563,7 +572,7 @@ const Q=[
 ["rd", "(R15) Stretcher lift with your partner. Which is correct body mechanics?", ["Bend at the waist", "Lift with your back, legs straight", "Back straight, lift with legs, keep weight close, count together", "Twist while lifting"], 2, "Power lift and communication prevent back injury, the most common EMS injury.", 6],
 ["rd", "★ (R16) 65-year-old with crushing chest pain becomes unresponsive, no breathing, no pulse. FIRST action?", ["Aspirin", "Start CPR and get the AED", "Recheck BP", "Apply NRB"], 1, "Cardiac arrest → high-quality CPR + AED immediately. Everything else waits.", 14],
 ["rd", "(R17) Patient with abdominal pain, BP 88/56, HR 124, pale cool skin. This picture MOST suggests:", ["Shock (hypoperfusion)", "Anxiety", "Normal for pain", "Hypertension"], 0, "Low BP + fast HR + cool pale skin = hypoperfusion. Rapid transport, keep warm, O2 as needed, ALS. (Module 6 Ch 15 preview.)", 15],
-["rd", "(R18) After the call, when should you log the patient in EMCE?", ["At the end of the course", "Only if the FTO asks", "Never — the PCR is enough", "After the shift or right after the call, while details are fresh"], 3, "You need 10 contacts across 3 shifts. Log promptly so details and times are accurate.", 0],
+["rd", "(R18) During a clinical shift, when should you document a patient contact in EMCE?", ["At the end of the course", "Only if the FTO asks", "Never — the PCR is enough", "After the shift or right after the call, while details are fresh"], 3, "You need 10 contacts across 3 shifts. Log promptly so details and times are accurate.", 0],
 ["rd", "★ (R19) Hand-off at the ED. Which report is BEST?", ["\"Old guy, chest pain, he's fine\"", "Only the vitals", "Age/sex, chief complaint, key history, vitals and trend, care given and response", "Only what the patient said"], 2, "A structured report keeps nothing important from being lost. Include changes after your care.", 5],
 ["rd", "(R20) You feel exhausted at hour 11 of a 12-hour shift. What is BEST?", ["Hide it", "Tell the FTO, drink water, eat something, stay focused on safety", "Leave early without telling anyone", "Skip documentation"], 1, "Fatigue causes errors. Speak up and take care of yourself; you are part of the crew.", 2],
 ["s12", "★ (S1) Hockey player injured on a frozen pond; ranger says the ice is 12 inches thick and safe. Best action to keep you safe while accessing and extricating him?", ["Have a teammate help him to you", "Take small, slow steps on the ice", "Spread salt for traction", "Lay tarps on the ice and walk on them"], 3, "Ice won't break, so the remaining hazard is slipping. Tarps give immediate traction for you and the stretcher. Salt is slow and wets the surface; moving the patient by a teammate risks more injury.", 12],
